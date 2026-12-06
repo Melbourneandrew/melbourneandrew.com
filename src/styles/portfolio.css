@@ -82,11 +82,17 @@
 
 .study.index .body .archive{margin-top:3px}
 
-@media (min-width:760px) and (max-height:1000px){
-  .study.index .shell:has(>.body){padding-top:clamp(32px,6vh,60px);padding-bottom:24px}
-
+/* Let shorter desktop windows reclaim whitespace before the page needs to scroll. */
+@media (min-width:681px) and (max-height:1000px){
+  .study.index .shell:has(>.body){padding-block:clamp(16px,calc(24vh - 164px),60px) 16px}
+  .study.index .body section:last-child{margin-bottom:0}
 }
-
+@media (min-width:681px) and (max-height:820px){
+  .study.index .shell:has(>.body) .head{padding-bottom:clamp(8px,calc(8vh - 47px),18px)}
+  .study.index .intro{margin-block:clamp(12px,calc(8vh - 42px),23px) clamp(18px,calc(16vh - 91px),40px)}
+  .study.index .body section:not(:last-child){margin-bottom:clamp(18px,calc(18vh - 105px),42px)}
+  .study.index .body :is(.entry,.post){padding-block:clamp(4px,calc(2.2vh - 11px),7px)}
+}
 
 @media (max-width:680px){
   .study.index .shell:has(>.body){padding-block:18px 24px}
