@@ -80,7 +80,7 @@
 .study.index .entry:is(:hover,:focus-visible) h3{text-decoration:underline;text-underline-offset:3px}
 
 
-.study.index .body .archive{margin-top:3px}
+.study.index .body .archive-link{margin-top:3px;padding-block:5px}
 
 /* Let shorter desktop windows reclaim whitespace before the page needs to scroll. */
 @media (min-width:681px) and (max-height:1000px){
@@ -115,3 +115,5 @@
 
 
 .index .listing .head h1{font-size:24px}.bio-copy,.software-list{margin-top:24px}.bio-copy p+p{margin-top:1em}.bio-copy a{text-decoration:underline}.listing .post{border-bottom:1px solid var(--line);padding:10px 0}
+
+.study.index .project-title{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.025em;overflow-wrap:anywhere}

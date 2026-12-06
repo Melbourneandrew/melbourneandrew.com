@@ -43,7 +43,7 @@ const headerProfiles=[profiles.x,profiles.github,profiles.huggingFace,profiles.l
         
         <div class="entryhead"><h3>{p.title}</h3><small>{p.date}</small></div><p>{p.note}</p>
       </a>)}</div>
-      <details class="archive"><summary><span class="closed-label">Show more</span><span class="open-label">Show less</span></summary><ul>{projects.map(p=><li><a href={'/projects/'+p.slug+'/'}>{p.title}</a><small>{p.date}</small></li>)}</ul></details>
+      <a class="archive-link" href="/projects/" aria-label="Show more software">Show more</a>
     </section>
     <section id="writing" class="writing">
       <div class="sect"><h2><a href="https://blog.melbourneandrew.com/">Writing</a></h2></div>
