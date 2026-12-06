@@ -1,0 +1,73 @@
+---
+import GitHub from "../components/icons/github.astro";
+import LinkedIn from "../components/icons/linkedin.astro";
+import X from "../components/icons/x.astro";
+import HuggingFace from "../components/icons/huggingface.astro";
+import Page from "../layouts/Page.astro";
+import BioIntro from "../components/BioIntro.astro";
+import { projects } from "../projects";
+
+const selected=[
+ ["claude-pm","Claude PM","Assign a ticket to Claude Code and review the resulting pull request."],
+ ["artificial-thought","Artificial Thought","Language models write essays, read each other’s work, and leave reviews."],
+ ["small-talk","Small Talk","Chat with a small language model running entirely in your browser."]
+].map(([slug,title,note])=>({...projects.find(p=>p.slug===slug)!,title,note}));
+const posts=[
+ ["Giving Cursor Cloud Agent AWS Access with IAM Roles Anywhere","giving-cursor-cloud-agent-aws-access-with-iam-roles-anywhere","Mar 2026"],
+ ["Base Model to Chat Model: Post-training with SFT & LoRA","base-model-to-chat-model","Feb 2025"],
+ ["How To Self-Host Supabase for $3","how-to-self-host-supabase-for-3-dollars","Jan 2025"]
+];
+const profiles={
+  github:{name:"GitHub",url:"https://github.com/Melbourneandrew",Icon:GitHub},
+  linkedin:{name:"LinkedIn",url:"https://www.linkedin.com/in/melbourneandrew/",Icon:LinkedIn},
+  x:{name:"X",url:"https://x.com/melbourneandrew",Icon:X},
+  huggingFace:{name:"Hugging Face",url:"https://huggingface.co/M3LBY",Icon:HuggingFace}
+};
+const headerProfiles=[profiles.x,profiles.github,profiles.huggingFace,profiles.linkedin];
+---
+<Page title="Andrew Melbourne" description="Andrew Melbourne’s projects, writing and reading list">
+<div class="study index">
+  <div class="shell">
+    <header class="head">
+      <div><h1>Andrew Melbourne</h1></div>
+      <nav class="profile-links" aria-label="Social profiles">
+        {headerProfiles.map(({name,url,Icon})=><a href={url} aria-label={name} title={name}><Icon /></a>)}
+      </nav>
+    </header>
+    
+    <div class="intro"><BioIntro breakBeforeHarness /></div>
+    <div class="body">
+    <section id="projects" class="work">
+      <div class="sect"><h2>Software</h2></div>
+      <div class="entries">{selected.map((p)=><a class="entry" href={'/projects/'+p.slug+'/'}>
+        
+        <div class="entryhead"><h3>{p.title}</h3><small>{p.date}</small></div><p>{p.note}</p>
+      </a>)}</div>
+      <details class="archive"><summary><span class="closed-label">Show more</span><span class="open-label">Show less</span></summary><ul>{projects.map(p=><li><a href={'/projects/'+p.slug+'/'}>{p.title}</a><small>{p.date}</small></li>)}</ul></details>
+    </section>
+    <section id="writing" class="writing">
+      <div class="sect"><h2><a href="https://blog.melbourneandrew.com/">Writing</a></h2></div>
+      {posts.map(([title,slug,date])=><a class="post" href={'https://blog.melbourneandrew.com/blog/post/'+slug+'/'}><span>{title}</span><small>{date}</small></a>)}
+    </section>
+    <section id="reading" class="reading">
+      <div class="sect"><h2><a href="https://reading.melbourneandrew.com/">Reading</a></h2></div>
+      <a class="readtitle" href="https://openai.com/index/harness-engineering/">Harness engineering: leveraging Codex in an agent-first world</a><small class="byline">Ryan Lopopolo · OpenAI</small>
+      
+    </section>
+    </div>
+  </div>
+</div>
+</Page>
+
+<style>
+.index .head { align-items:center; flex-wrap:wrap; gap:4px 12px }
+.profile-links { display:flex; align-items:center; gap:2px }
+.profile-links a { display:grid; place-items:center; width:32px; height:36px; color:inherit; font-size:17px }
+.profile-links :global(svg) { width:21px; height:21px; fill:currentColor }
+@media (max-width:680px) {
+  .study.index .shell .head h1 { font-size:clamp(21px, 5.8vw, 24px) }
+  .index .head { column-gap:8px }
+  .profile-links a { height:44px; font-size:21px }
+  .profile-links :global(svg) { width:26px; height:26px }
+}
+</style>

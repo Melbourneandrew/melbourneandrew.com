@@ -1,0 +1,43 @@
+---
+import type { Project } from "../projects";
+const {project:p}=Astro.props as {project:Project};
+---
+<div class="study index"><div class="shell">
+<nav class="project-nav" aria-label="Portfolio"><a href="/#projects" aria-label="Back to portfolio" title="Back to portfolio"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a><strong>Andrew Melbourne’s Projects</strong></nav>
+<article class="detail">
+<div class="entryhead"><h1>{p.title}</h1>{p.date && <small>{p.date}</small>}</div>
+<p class="description">{p.description}</p>
+<div class="meta">{p.links && <div class="links">{Object.entries(p.links).map(([label,url])=><a href={url}>{label}</a>)}</div>}
+{p.technologies.length>0 && <p class="stack" aria-label="Technologies">{p.technologies.join(' · ')}</p>}
+</div>
+{p.xPostUrl ? <div class="demo-embed">
+  <div class="demo-placeholder"><a href={p.xPostUrl}>Watch the demo on X ↗</a></div>
+  <div class="demo-player" data-post-id={p.xPostUrl.split('/').pop()}></div>
+  <script is:inline>
+    (() => {
+      const embed = document.currentScript.parentElement;
+      const player = embed.querySelector('.demo-player');
+      const script = document.createElement('script');
+      script.src = 'https://platform.x.com/widgets.js';
+      script.onload = () => window.twttr.ready(async (api) => {
+        try {
+          const post = await api.widgets.createTweet(player.dataset.postId, player);
+          if (post) embed.classList.add('ready');
+        } catch { /* Keep the direct link available if X cannot render the post. */ }
+      });
+      document.head.append(script);
+    })();
+  </script>
+</div> : p.imageUrl && <img src={p.imageUrl} alt={p.imageAlt||p.title}/>}
+</article></div></div>
+<style>
+.detail{margin-top:30px}.study.index .detail h1{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.025em;overflow-wrap:anywhere}.entryhead small{white-space:nowrap}.description{margin:12px 0 16px;font-size:15px;line-height:1.5}.stack,.links{font-size:14px}.stack{color:var(--muted)}.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0}.links a{text-decoration:underline;text-underline-offset:3px}.detail img{margin-top:24px;height:auto}
+.project-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}.project-nav strong{font-weight:600;margin-left:auto}.project-nav a,.project-nav a:hover{display:inline-flex;align-items:center;min-width:44px;min-height:44px;text-decoration:none;color:inherit;font-size:17px}.meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 24px}.demo-embed{margin-top:24px;width:100%;max-width:550px;display:grid;isolation:isolate}
+.demo-embed::before,.demo-player,.demo-placeholder{grid-area:1/1}
+.demo-embed::before{content:"";aspect-ratio:16/9;padding-bottom:238px;box-sizing:content-box;pointer-events:none}
+.demo-player{visibility:hidden;min-width:0}
+.demo-placeholder{display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:#fafafa;font-size:14px}
+.demo-placeholder a{text-decoration:underline;text-underline-offset:3px}
+.ready .demo-player{visibility:visible}
+.ready .demo-placeholder{display:none}
+</style>

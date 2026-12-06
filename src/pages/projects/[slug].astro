@@ -1,0 +1,13 @@
+---
+import IndexProject from "../../components/IndexProject.astro";
+import Page from "../../layouts/Page.astro";
+import { projects } from "../../projects";
+
+export function getStaticPaths() {
+  return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project: p } = Astro.props;
+---
+<Page title={p.title + " · Andrew Melbourne"} description={p.description} image={p.imageUrl}>
+  <IndexProject project={p} />
+</Page>

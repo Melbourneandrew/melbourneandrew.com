@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "melbourneandrew-portfolio",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "melbourneandrew.com/*",
+      "zone_name": "melbourneandrew.com"
+    },
+    {
+      "pattern": "freewrite.melbourneandrew.com/favicon.svg",
+      "zone_name": "melbourneandrew.com"
+    },
+    {
+      "pattern": "lipsum.melbourneandrew.com/favicon.svg",
+      "zone_name": "melbourneandrew.com"
+    },
+    {
+      "pattern": "freewrite.melbournedev.com/favicon.svg",
+      "zone_name": "melbournedev.com"
+    },
+    {
+      "pattern": "lipsum.melbournedev.com/favicon.svg",
+      "zone_name": "melbournedev.com"
+    },
+    {
+      "pattern": "reading.melbourneandrew.com/icon.svg",
+      "zone_name": "melbourneandrew.com"
+    },
+    {
+      "pattern": "blog.melbourneandrew.com/icon.svg",
+      "zone_name": "melbourneandrew.com"
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

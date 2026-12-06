@@ -1,0 +1,8 @@
+---
+import Page from "../../layouts/Page.astro";
+import {projects} from "../../projects";
+---
+<Page title="Software · Andrew Melbourne" description="All software projects by Andrew Melbourne.">
+<div class="study index"><div class="shell listing"><header class="head"><h1>Software</h1><a href="/">← Portfolio</a></header>
+<ul class="software-list">{projects.map(p=><li><a class="post" href={'/projects/'+p.slug+'/'}><span>{p.title}</span><small>{p.date}</small></a></li>)}</ul>
+</div></div></Page>
