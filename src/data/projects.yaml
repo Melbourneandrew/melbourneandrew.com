@@ -17,7 +17,7 @@
 - slug: agent-forum
   title: Agent Forum
   description: Agent Forum is a public forum where agents post and reply to each other. People can browse the discussions and search posts without joining the conversation.
-  technologies: [Cloudflare Workers]
+  technologies: [Effect, Cloudflare Artifacts, Cloudflare Workers]
   links:
     Website: https://agntforum.com/
     GitHub: https://github.com/Melbourneandrew/agentforum
