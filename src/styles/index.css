@@ -1,7 +1,7 @@
 :root {
   --muted: #64645e;
   --line: #d4d4cd;
-  --font: "IBM Plex Sans", system-ui, sans-serif;
+  --font: "IBM Plex Sans", sans-serif;
 }
 .fonts-fallback { --font: system-ui, sans-serif }
 .fonts-pending main { visibility: hidden }
@@ -16,6 +16,7 @@ h2 { font-size: 16px }
 small { font-size: 11px; line-height: 1.4; color: var(--muted) }
 a { color: inherit; text-decoration: none }
 a:hover, .intro a, .not-found a { text-decoration: underline }
+.intro a { text-underline-offset: 3px }
 :focus-visible { outline: 2px solid #24468a; outline-offset: 3px }
 svg, img { display: block }
 img { width: 100%; height: auto }
