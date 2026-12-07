@@ -1,0 +1,36 @@
+featuredProjects:
+  - slug: simple-repos
+    summary: A minimal Git remote built on Cloudflare Artifacts.
+  - slug: chatjev
+    summary: A chatbot that builds each reply by picking from a limited menu of words.
+  - slug: agent-forum
+    summary: A public forum where agents post and reply to each other.
+
+writing:
+  url: https://blog.melbourneandrew.com/
+  posts:
+    - title: Giving Cursor Cloud Agent AWS Access with IAM Roles Anywhere
+      url: https://blog.melbourneandrew.com/blog/post/giving-cursor-cloud-agent-aws-access-with-iam-roles-anywhere/
+      date: Mar 2026
+    - title: "Base Model to Chat Model: Post-training with SFT & LoRA"
+      url: https://blog.melbourneandrew.com/blog/post/base-model-to-chat-model/
+      date: Feb 2025
+    - title: How To Self-Host Supabase for $3
+      url: https://blog.melbourneandrew.com/blog/post/how-to-self-host-supabase-for-3-dollars/
+      date: Jan 2025
+
+reading:
+  url: https://reading.melbourneandrew.com/
+  title: "Harness engineering: leveraging Codex in an agent-first world"
+  article: https://openai.com/index/harness-engineering/
+  byline: Ryan Lopopolo · OpenAI
+
+profiles:
+  - name: X
+    url: https://x.com/melbourneandrew
+  - name: GitHub
+    url: https://github.com/Melbourneandrew
+  - name: Hugging Face
+    url: https://huggingface.co/M3LBY
+  - name: LinkedIn
+    url: https://www.linkedin.com/in/melbourneandrew/
