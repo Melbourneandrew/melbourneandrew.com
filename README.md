@@ -1,6 +1,6 @@
 # [melbourneandrew.com](https://melbourneandrew.com/)
 
-My personal portfolio, built with Astro.
+My personal website, built with Astro.
 
 Run locally with Node.js 22.23.4 or newer.
 
