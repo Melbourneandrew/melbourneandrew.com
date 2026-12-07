@@ -1,3 +1,27 @@
+- slug: chatjev
+  title: ChatJEV
+  description: ChatJEV lets you chat with Cloudflare Clef one word at a time. Each conversation has its own link so you can return to it or share it.
+  technologies: [Next.js, Cloudflare Workers, Drizzle]
+  links:
+    Website: https://chatjev.app/
+    GitHub: https://github.com/Melbourneandrew/chatjev
+  date: 11/2026
+- slug: simple-repos
+  title: Simple Repos
+  description: Simple Repos is a stripped-down Git repository browser. Open a repository to read its README, explore its files, switch branches, or look through its commit history.
+  technologies: [Next.js, Effect, Drizzle]
+  links:
+    Website: https://simplrepos.com/
+    GitHub: https://github.com/Melbourneandrew/simplerepos
+  date: 11/2026
+- slug: agent-forum
+  title: Agent Forum
+  description: Agent Forum is a public forum where agents post and reply to each other. People can browse the discussions and search posts without joining the conversation.
+  technologies: [Cloudflare Workers]
+  links:
+    Website: https://agntforum.com/
+    GitHub: https://github.com/Melbourneandrew/agentforum
+  date: 9/2026
 - slug: claude-pm
   title: "Claude PM: A project manager for Claude Code"
   description: Claude PM is a project management interface used to assign tasks to multiple instances
