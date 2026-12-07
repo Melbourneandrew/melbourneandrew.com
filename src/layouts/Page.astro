@@ -1,6 +1,8 @@
 ---
 import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/600.css";
+import regularFont from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
+import semiboldFont from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url";
 import "../styles/site.css";
 import "../styles/portfolio.css";
 interface Props { title: string; description: string; image?: string }
@@ -11,11 +13,38 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <html lang="en">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preload" href={regularFont} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={semiboldFont} as="font" type="font/woff2" crossorigin />
+  <style is:inline>
+    html.fonts-pending main { visibility: hidden }
+    html.fonts-fallback .study, html.fonts-fallback .study * { font-family: Arial, sans-serif }
+  </style>
   <title>{title}</title><meta name="description" content={description} />
   <link rel="canonical" href={canonical} /><link rel="icon" href="/favicon.svg?v=2" />
   <meta property="og:title" content={title} /><meta property="og:description" content={description} />
   <meta property="og:type" content="website" /><meta property="og:url" content={canonical} />
   <meta property="og:image" content={image} /><meta name="twitter:card" content="summary_large_image" />
 </head>
-<body><main><slot /></main></body>
+<body>
+  <script is:inline>
+    // Choose the font before showing text, even if a font request stalls.
+    (async () => {
+      const root = document.documentElement;
+      root.classList.add("fonts-pending");
+      let timer;
+      try {
+        const loaded = Promise.all([400, 600].map(weight =>
+          document.fonts.load(weight + ' 16px "IBM Plex Sans"')
+        )).then(faces => faces.every(matches => matches.length));
+        const deadline = new Promise(resolve => { timer = setTimeout(resolve, 350, false); });
+        root.classList.toggle("fonts-fallback", !await Promise.race([loaded, deadline]));
+      } catch {
+        root.classList.add("fonts-fallback");
+      } finally {
+        clearTimeout(timer);
+        root.classList.remove("fonts-pending");
+      }
+    })();
+  </script>
+  <main><slot /></main></body>
 </html>
