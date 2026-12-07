@@ -1,0 +1,2 @@
+- Keep all styling in CSS files.
+- Keep all content in YAML files.

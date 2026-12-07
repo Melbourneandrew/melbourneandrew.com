@@ -4,11 +4,11 @@ import Page from "../../layouts/Page.astro";
 import {projects} from "../../projects";
 ---
 <Page title="Software · Andrew Melbourne" description="All software projects by Andrew Melbourne.">
-<div class="study index"><div class="shell listing">
+
 <ProjectHeader />
 <h1 class="project-title list-title">Software</h1>
 <ul class="software-list">{projects.map(p=><li><a class="post" href={'/projects/'+p.slug+'/'}><span>{p.title}</span><small>{p.date}</small></a></li>)}</ul>
-</div></div></Page>
+</Page>
 
 <style>
 .list-title { margin-top:30px }

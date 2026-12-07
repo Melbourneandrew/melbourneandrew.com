@@ -14,7 +14,6 @@ const project = z.strictObject({
   imageAlt: z.string().optional(),
 });
 
-export type Project = z.infer<typeof project>;
 export const projects = z.array(project).parse(parse(source));
 const slugs = new Set<string>();
 for (const { slug } of projects) {

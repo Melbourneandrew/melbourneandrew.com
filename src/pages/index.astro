@@ -4,69 +4,45 @@ import LinkedIn from "../components/icons/linkedin.astro";
 import X from "../components/icons/x.astro";
 import HuggingFace from "../components/icons/huggingface.astro";
 import Page from "../layouts/Page.astro";
-import BioIntro from "../components/BioIntro.astro";
-import { projects } from "../projects";
+import { home } from "../home";
 
-const selected=[
- ["simple-repos","A minimal Git remote built on Cloudflare Artifacts."],
- ["chatjev","A chatbot that builds each reply by picking from a limited menu of words."],
- ["agent-forum","A public forum where agents post and reply to each other."]
-].map(([slug,note])=>({...projects.find(p=>p.slug===slug)!,note}));
-const posts=[
- ["Giving Cursor Cloud Agent AWS Access with IAM Roles Anywhere","giving-cursor-cloud-agent-aws-access-with-iam-roles-anywhere","Mar 2026"],
- ["Base Model to Chat Model: Post-training with SFT & LoRA","base-model-to-chat-model","Feb 2025"],
- ["How To Self-Host Supabase for $3","how-to-self-host-supabase-for-3-dollars","Jan 2025"]
-];
-const profiles={
-  github:{name:"GitHub",url:"https://github.com/Melbourneandrew",Icon:GitHub},
-  linkedin:{name:"LinkedIn",url:"https://www.linkedin.com/in/melbourneandrew/",Icon:LinkedIn},
-  x:{name:"X",url:"https://x.com/melbourneandrew",Icon:X},
-  huggingFace:{name:"Hugging Face",url:"https://huggingface.co/M3LBY",Icon:HuggingFace}
-};
-const headerProfiles=[profiles.x,profiles.github,profiles.huggingFace,profiles.linkedin];
+const icons = { X, GitHub, "Hugging Face": HuggingFace, LinkedIn };
 ---
 <Page title="Andrew Melbourne" description="Andrew Melbourne’s projects, writing and reading list">
-<div class="study index">
-  <div class="shell">
-    <header class="head">
-      <div><h1>Andrew Melbourne</h1></div>
-      <nav class="profile-links" aria-label="Social profiles">
-        {headerProfiles.map(({name,url,Icon})=><a href={url} aria-label={name} title={name}><Icon /></a>)}
-      </nav>
-    </header>
-    
-    <div class="intro"><BioIntro breakBeforeHarness /></div>
-    <div class="body">
-    <section id="projects" class="work">
-      <div class="sect"><h2>Software</h2></div>
-      <div class="entries">{selected.map((p)=><a class="entry" href={'/projects/'+p.slug+'/'}>
-        
-        <div class="entryhead"><h3>{p.title}</h3><small>{p.date}</small></div><p>{p.note}</p>
-      </a>)}</div>
-      <a class="archive-link" href="/projects/" aria-label="Show more software">Show more</a>
-    </section>
-    <section id="writing" class="writing">
-      <div class="sect"><h2><a href="https://blog.melbourneandrew.com/">Writing</a></h2></div>
-      {posts.map(([title,slug,date])=><a class="post" href={'https://blog.melbourneandrew.com/blog/post/'+slug+'/'}><span>{title}</span><small>{date}</small></a>)}
-    </section>
-    <section id="reading" class="reading">
-      <div class="sect"><h2><a href="https://reading.melbourneandrew.com/">Reading</a></h2></div>
-      <a class="readtitle" href="https://openai.com/index/harness-engineering/">Harness engineering: leveraging Codex in an agent-first world</a><small class="byline">Ryan Lopopolo · OpenAI</small>
-      
-    </section>
-    </div>
-  </div>
-</div>
+  <header class="head">
+    <h1>Andrew Melbourne</h1>
+    <nav class="profile-links" aria-label="Social profiles">
+      {home.profiles.map(({ name, url }) => {
+        const Icon = icons[name];
+        return <a href={url} aria-label={name} title={name}><Icon /></a>;
+      })}
+    </nav>
+  </header>
+  <p class="intro">I’m a Member of Technical Staff at <a href="https://8090.ai/">8090.ai</a>, building Software Factory. My most important work has been shaping how our team builds software through <br /><a href="https://openai.com/index/harness-engineering/">harness engineering</a>.</p>
+  <section id="projects">
+    <h2>Software</h2>
+    {home.featuredProjects.map((p)=><a class="entry" href={'/projects/'+p.slug+'/'}>
+      <div class="entryhead"><h3>{p.title}</h3><small>{p.date}</small></div><p>{p.summary}</p>
+    </a>)}
+    <a class="archive-link" href="/projects/" aria-label="Show more software">Show more</a>
+  </section>
+  <section id="writing">
+    <h2><a href={home.writing.url}>Writing</a></h2>
+    {home.writing.posts.map(({ title, url, date })=><a class="post" href={url}><span>{title}</span><small>{date}</small></a>)}
+  </section>
+  <section id="reading">
+    <h2><a href={home.reading.url}>Reading</a></h2>
+    <a class="readtitle" href={home.reading.article}>{home.reading.title}</a><small>{home.reading.byline}</small>
+  </section>
 </Page>
 
 <style>
-.index .head { align-items:center; flex-wrap:wrap; gap:4px 12px }
+.head { align-items:center; flex-wrap:wrap; gap:4px 12px }
 .profile-links { display:flex; align-items:center; gap:2px }
 .profile-links a { display:grid; place-items:center; width:32px; height:36px; color:inherit; font-size:17px }
 .profile-links :global(svg) { width:21px; height:21px; fill:currentColor }
 @media (max-width:680px) {
-  .study.index .shell .head h1 { font-size:clamp(21px, 5.8vw, 24px) }
-  .index .head { column-gap:8px }
+  .head { column-gap:8px }
   .profile-links a { height:44px; font-size:21px }
   .profile-links :global(svg) { width:26px; height:26px }
 }

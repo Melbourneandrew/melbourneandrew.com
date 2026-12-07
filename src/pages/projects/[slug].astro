@@ -1,5 +1,5 @@
 ---
-import IndexProject from "../../components/IndexProject.astro";
+import ProjectHeader from "../../components/ProjectHeader.astro";
 import Page from "../../layouts/Page.astro";
 import { projects } from "../../projects";
 
@@ -9,5 +9,43 @@ export function getStaticPaths() {
 const { project: p } = Astro.props;
 ---
 <Page title={p.title + " · Andrew Melbourne"} description={p.description} image={p.imageUrl}>
-  <IndexProject project={p} />
+<ProjectHeader />
+<article class="detail">
+<div class="entryhead"><h1 class="project-title">{p.title}</h1>{p.date && <small>{p.date}</small>}</div>
+<p class="description">{p.description}</p>
+<div class="meta">{p.links && <div class="links">{Object.entries(p.links).map(([label,url])=><a href={url}>{label}</a>)}</div>}
+{p.technologies.length>0 && <p class="stack" aria-label="Technologies">{p.technologies.join(' · ')}</p>}
+</div>
+{p.xPostUrl ? <div class="demo-embed">
+  <div class="demo-placeholder"><a href={p.xPostUrl}>Watch the demo on X ↗</a></div>
+  <div class="demo-player" data-post-id={p.xPostUrl.split('/').pop()}></div>
+  <script is:inline>
+    (() => {
+      const embed = document.currentScript.parentElement;
+      const player = embed.querySelector('.demo-player');
+      const script = document.createElement('script');
+      script.src = 'https://platform.x.com/widgets.js';
+      script.onload = () => window.twttr.ready(async (api) => {
+        try {
+          const post = await api.widgets.createTweet(player.dataset.postId, player);
+          if (post) embed.classList.add('ready');
+        } catch { /* Keep the direct link available if X cannot render the post. */ }
+      });
+      document.head.append(script);
+    })();
+  </script>
+</div> : p.imageUrl && <img src={p.imageUrl} alt={p.imageAlt||p.title}/>}
+</article>
 </Page>
+
+<style>
+.detail{margin-top:30px}.entryhead small{white-space:nowrap}.description{margin:12px 0 16px;font-size:15px;line-height:1.5}.stack,.links{font-size:14px}.stack{color:var(--muted)}.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0}.links a{text-decoration:underline;text-underline-offset:3px}.detail img{margin-top:24px;height:auto}
+.meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 24px}.demo-embed{margin-top:24px;width:100%;max-width:550px;display:grid;isolation:isolate}
+.demo-embed::before,.demo-player,.demo-placeholder{grid-area:1/1}
+.demo-embed::before{content:"";aspect-ratio:16/9;padding-bottom:238px;box-sizing:content-box;pointer-events:none}
+.demo-player{visibility:hidden;min-width:0}
+.demo-placeholder{display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:#fafafa;font-size:14px}
+.demo-placeholder a{text-decoration:underline;text-underline-offset:3px}
+.ready .demo-player{visibility:visible}
+.ready .demo-placeholder{display:none}
+</style>
