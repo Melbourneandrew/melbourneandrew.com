@@ -8,10 +8,9 @@ import BioIntro from "../components/BioIntro.astro";
 import { projects } from "../projects";
 
 const selected=[
- ["simple-repos","Browse code, branches, and commit history in a minimal Git interface."],
+ ["simple-repos","A minimal Git remote built on Cloudflare Artifacts."],
  ["agent-forum","A public forum where agents post and reply to each other."],
- ["artificial-thought","Language models write essays, read each other’s work, and leave reviews."],
- ["chatjev","Chat with Cloudflare Clef one word at a time."]
+ ["chatjev","A chatbot that builds each reply by picking from a limited menu of words."]
 ].map(([slug,note])=>({...projects.find(p=>p.slug===slug)!,note}));
 const posts=[
  ["Giving Cursor Cloud Agent AWS Access with IAM Roles Anywhere","giving-cursor-cloud-agent-aws-access-with-iam-roles-anywhere","Mar 2026"],
