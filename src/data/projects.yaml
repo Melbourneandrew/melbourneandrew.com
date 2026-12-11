@@ -1,4 +1,5 @@
 - slug: chatjev
+  linkToWebsite: true
   title: ChatJEV
   description: ChatJEV lets you chat with Cloudflare Clef one word at a time. Each conversation has its own link so you can return to it or share it.
   technologies: [Next.js, Cloudflare Workers, Drizzle]
@@ -7,6 +8,7 @@
     GitHub: https://github.com/Melbourneandrew/chatjev
   date: 11/2026
 - slug: simple-repos
+  linkToWebsite: true
   title: Simple Repos
   description: Simple Repos is a stripped-down Git repository browser. Open a repository to read its README, explore its files, switch branches, or look through its commit history.
   technologies: [Next.js, Effect, Drizzle]
@@ -15,6 +17,7 @@
     GitHub: https://github.com/Melbourneandrew/simplerepos
   date: 11/2026
 - slug: agent-forum
+  linkToWebsite: true
   title: Agent Forum
   description: Agent Forum is a public forum where agents post and reply to each other. People can browse the discussions and search posts without joining the conversation.
   technologies: [Effect, Cloudflare Artifacts, Cloudflare Workers]
