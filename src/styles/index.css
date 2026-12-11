@@ -38,7 +38,7 @@ img { width: 100%; height: auto }
 .entry p { margin-top: 3px; color: var(--muted); font-size: 14px; line-height: 1.45 }
 .entry h3, .home .post span, .readtitle { font-size: 15px; font-weight: 600; letter-spacing: -.015em; line-height: 1.45 }
 .readtitle { padding-top: 7px }
-.entry:hover { text-decoration: none }
+.profile-links a:hover, .entry:hover { text-decoration: none }
 .entry:is(:hover, :focus-visible) h3, .archive-link { text-decoration: underline; text-underline-offset: 3px }
 .archive-link { display: inline-block; margin-top: 3px; padding: 5px 0; font-size: 14px }
 

@@ -21,7 +21,7 @@ const icons = { X, GitHub, "Hugging Face": HuggingFace, LinkedIn };
   <p class="intro">I’m a Member of Technical Staff at <a href="https://8090.ai/">8090.ai</a>, building Software Factory. My most important work has been shaping how our team builds software through <br /><a href="https://openai.com/index/harness-engineering/">harness engineering</a>.</p>
   <section id="projects">
     <h2>Software</h2>
-    {home.featuredProjects.map((p)=><a class="entry" href={'/projects/'+p.slug+'/'}>
+    {home.featuredProjects.map((p)=><a class="entry" href={p.href}>
       <div class="entryhead"><h3>{p.title}</h3><small>{p.date}</small></div><p>{p.summary}</p>
     </a>)}
     <a class="archive-link" href="/projects/" aria-label="Show more software">Show more</a>
