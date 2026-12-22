@@ -37,13 +37,3 @@ article URLs in production, deploy the separate redirect Worker with
 `npx wrangler deploy --config ops/blog/wrangler.jsonc`. This replaces the
 existing melbourneandrew-blog Worker. Retire deployments from the old repo
 to avoid overwriting the redirects.
-
-## Reading site retirement plan
-
-After the homepage change is live, remove the reading subdomain’s icon route
-from the portfolio Worker configuration and verify the route is gone in Cloudflare.
-Detach the `reading.melbourneandrew.com` custom domain from the separate
-`melbourneandrew-reading` Worker. Disable any public workers.dev URL and
-verify the old addresses no longer serve the list. Keep the reading-list
-repository and Worker version for rollback. Its current Wrangler configuration
-would reattach the domain on deployment, so retire that deployment workflow too.
