@@ -1,0 +1,27 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import SectionHeader from "../../components/SectionHeader.astro";
+import Page from "../../layouts/Page.astro";
+import { getPosts } from "../../writing";
+import "../../styles/article.css";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props { post: CollectionEntry<"writing"> }
+const { post } = Astro.props;
+const { title, description, date, image } = post.data;
+const { Content } = await render(post);
+---
+<Page title={`${title} · Andrew Melbourne`} description={description} image={image}>
+  <SectionHeader section="writing" />
+  <article class="article">
+    <header>
+      <h1>{title}</h1>
+      <time class="article-date" datetime={date.toISOString()}>{date.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</time>
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+</Page>

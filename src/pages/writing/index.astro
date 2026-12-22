@@ -1,0 +1,12 @@
+---
+import SectionHeader from "../../components/SectionHeader.astro";
+import WritingList from "../../components/WritingList.astro";
+import Page from "../../layouts/Page.astro";
+import { getPosts } from "../../writing";
+
+const posts = await getPosts();
+---
+<Page title="Writing · Andrew Melbourne" description="All articles by Andrew Melbourne.">
+  <SectionHeader section="writing" />
+  <WritingList posts={posts} />
+</Page>

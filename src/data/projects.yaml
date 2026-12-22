@@ -1,3 +1,13 @@
+- slug: alembic-post-deploy
+  linkToWebsite: true
+  title: alembic-post-deploy
+  description: Defer part of an Alembic migration until after deployment, such as dropping a column once older workers have stopped using it.
+  technologies: [Python, Alembic, SQLAlchemy]
+  links:
+    Website: https://melbourneandrew.github.io/alembic-post-deploy/
+    GitHub: https://github.com/Melbourneandrew/alembic-post-deploy
+    PyPI: https://pypi.org/project/alembic-post-deploy/
+  date: 12/2026
 - slug: chatjev
   linkToWebsite: true
   title: ChatJEV

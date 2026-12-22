@@ -25,7 +25,7 @@ img { width: 100%; height: auto }
 .project-title { font-size: 18px; line-height: 1.35; overflow-wrap: anywhere }
 .post small, .entryhead small { white-space: nowrap }
 .post { font-size: 14px }
-.software-list .post { padding: 10px 0; border-bottom: 1px solid var(--line) }
+.archive-list .post { padding: 10px 0; border-bottom: 1px solid var(--line) }
 .not-found { margin-top: 24px }
 
 .home h1 { font-size: clamp(26px, 4vw, 32px); letter-spacing: -.04em }
@@ -33,11 +33,10 @@ img { width: 100%; height: auto }
 .home section { margin-bottom: 42px; scroll-margin: 20px }
 .home section:last-child { margin-bottom: 36px }
 .home h2 { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 6px }
-.entry, .readtitle { display: block }
+.entry { display: block }
 .entry, .home .post { padding: 7px 0 }
 .entry p { margin-top: 3px; color: var(--muted); font-size: 14px; line-height: 1.45 }
-.entry h3, .home .post span, .readtitle { font-size: 15px; font-weight: 600; letter-spacing: -.015em; line-height: 1.45 }
-.readtitle { padding-top: 7px }
+.entry h3, .home .post span { font-size: 15px; font-weight: 600; letter-spacing: -.015em; line-height: 1.45 }
 .profile-links a:hover, .entry:hover { text-decoration: none }
 .entry:is(:hover, :focus-visible) h3, .archive-link { text-decoration: underline; text-underline-offset: 3px }
 .archive-link { display: inline-block; margin-top: 3px; padding: 5px 0; font-size: 14px }
@@ -62,5 +61,18 @@ img { width: 100%; height: auto }
   .home section:last-child { margin-bottom: 0 }
   .home h2 { padding-bottom: 6px; margin-bottom: 4px }
   .home :is(.entry, .post) { padding-block: 5px }
-  .readtitle { padding-top: 5px }
 }
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.breadcrumb a { display: flex; align-items: center; min-height: 44px; text-underline-offset: 3px }
+.breadcrumb a:first-child { font-weight: 600 }
+.breadcrumb span { color: #92928b }
+.breadcrumb h1 { font: inherit; letter-spacing: normal }
+.breadcrumb + .archive-list { margin-top: 8px }

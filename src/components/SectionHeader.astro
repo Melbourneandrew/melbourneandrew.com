@@ -1,0 +1,13 @@
+---
+interface Props { section: "projects" | "writing" }
+const { section } = Astro.props;
+const href = `/${section}/`;
+const label = section === "projects" ? "Software" : "Writing";
+---
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">Andrew Melbourne</a>
+  <span aria-hidden="true">/</span>
+  {Astro.url.pathname === href
+    ? <h1 aria-current="page">{label}</h1>
+    : <a href={href}>{label}</a>}
+</nav>

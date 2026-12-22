@@ -6,9 +6,13 @@ import HuggingFace from "../components/icons/huggingface.astro";
 import Page from "../layouts/Page.astro";
 import { home } from "../home";
 
+import WritingList from "../components/WritingList.astro";
+import { getPosts } from "../writing";
+
+const posts = await getPosts();
 const icons = { X, GitHub, "Hugging Face": HuggingFace, LinkedIn };
 ---
-<Page title="Andrew Melbourne" description="Andrew Melbourne’s projects, writing and reading list">
+<Page title="Andrew Melbourne" description="Andrew Melbourne’s software and writing">
   <header class="head">
     <h1>Andrew Melbourne</h1>
     <nav class="profile-links" aria-label="Social profiles">
@@ -27,12 +31,9 @@ const icons = { X, GitHub, "Hugging Face": HuggingFace, LinkedIn };
     <a class="archive-link" href="/projects/" aria-label="Show more software">Show more</a>
   </section>
   <section id="writing">
-    <h2><a href={home.writing.url}>Writing</a></h2>
-    {home.writing.posts.map(({ title, url, date })=><a class="post" href={url}><span>{title}</span><small>{date}</small></a>)}
-  </section>
-  <section id="reading">
-    <h2><a href={home.reading.url}>Reading</a></h2>
-    <a class="readtitle" href={home.reading.article}>{home.reading.title}</a><small>{home.reading.byline}</small>
+    <h2>Writing</h2>
+    <WritingList posts={posts.slice(0, 3)} />
+    <a class="archive-link" href="/writing/" aria-label="Show more writing">Show more</a>
   </section>
 </Page>
 

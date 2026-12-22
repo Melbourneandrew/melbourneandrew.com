@@ -1,5 +1,5 @@
 ---
-import ProjectHeader from "../../components/ProjectHeader.astro";
+import SectionHeader from "../../components/SectionHeader.astro";
 import Page from "../../layouts/Page.astro";
 import { projects } from "../../projects";
 
@@ -9,7 +9,7 @@ export function getStaticPaths() {
 const { project: p } = Astro.props;
 ---
 <Page title={p.title + " · Andrew Melbourne"} description={p.description} image={p.imageUrl}>
-<ProjectHeader />
+<SectionHeader section="projects" />
 <article class="detail">
 <div class="entryhead"><h1 class="project-title">{p.title}</h1>{p.date && <small>{p.date}</small>}</div>
 <p class="description">{p.description}</p>
