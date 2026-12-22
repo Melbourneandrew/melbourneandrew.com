@@ -6,11 +6,6 @@ import { projects } from "./projects";
 const text = z.string().min(1);
 const { featuredProjects, ...sections } = z.strictObject({
   featuredProjects: z.array(z.strictObject({ slug: text, summary: text })),
-  writing: z.strictObject({
-    url: z.url(),
-    posts: z.array(z.strictObject({ title: text, url: z.url(), date: text })),
-  }),
-  reading: z.strictObject({ url: z.url(), title: text, article: z.url(), byline: text }),
   profiles: z.array(z.strictObject({ name: z.enum(["X", "GitHub", "Hugging Face", "LinkedIn"]), url: z.url() })),
 }).parse(parse(source));
 

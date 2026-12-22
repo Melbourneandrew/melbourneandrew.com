@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props { posts: CollectionEntry<"writing">[] }
+const { posts } = Astro.props;
+const month = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+---
+<ul class:list={{ "archive-list": Astro.url.pathname !== "/" }}>
+  {posts.map(({ id, data }) => (
+    <li>
+      <a class="post" href={`/writing/${id}/`}>
+        <span>{data.title}</span>
+        <small><time datetime={data.date.toISOString()}>{month.format(data.date)}</time></small>
+      </a>
+    </li>
+  ))}
+</ul>
