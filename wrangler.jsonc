@@ -25,10 +25,6 @@
       "zone_name": "melbournedev.com"
     },
     {
-      "pattern": "reading.melbourneandrew.com/icon.svg",
-      "zone_name": "melbourneandrew.com"
-    },
-    {
       "pattern": "blog.melbourneandrew.com/icon.svg",
       "zone_name": "melbourneandrew.com"
     }
